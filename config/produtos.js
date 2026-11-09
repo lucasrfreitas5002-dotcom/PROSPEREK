@@ -19,10 +19,10 @@ const produtosConfig = {
             id: "volume-1",
             nome: "O Código da Prosperidade, Volume 1",
             descricao: "Introdução aos fundamentos essenciais e à mudança de mentalidade para destravar sua relação com a abundância.",
-            conteudo: "E-book digital completo (Volume 1).",
+            conteudo: "E-book digital (Volume 1).",
             preco: 14.90,
             linkCheckout: "", // Vazio até definição da plataforma
-            status: "disponivel", // 'disponivel', 'em_breve', 'indisponivel'
+            status: "em_breve", // 'disponivel', 'em_breve', 'indisponivel'
             recomendadoPara: ["Desbravador da Prosperidade"],
             promocaoAte: "" // Vazio = sem prazo/escassez falsa
         },
