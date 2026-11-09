@@ -33,7 +33,7 @@ const produtosConfig = {
             conteudo: "E-book digital completo (Volume 2).",
             preco: 19.90,
             linkCheckout: "",
-            status: "disponivel",
+            status: "em_breve",
             recomendadoPara: ["Guardião do Equilíbrio"],
             promocaoAte: ""
         },
