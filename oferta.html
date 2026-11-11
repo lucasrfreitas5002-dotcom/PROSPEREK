@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>O Código da Prosperidade - Oferta e Produtos</title>
-    <meta name="description" content="Conheça a oferta dos e-books O Código da Prosperidade e escolha o melhor caminho para a sua jornada.">
+    <title>Prospere - Oferta e Produtos</title>
+    <meta name="description" content="Conheça a oferta dos e-books do Prospere e escolha o melhor caminho para a sua jornada.">
     <!-- Open Graph -->
-    <meta property="og:title" content="O Código da Prosperidade - Oferta e Produtos">
-    <meta property="og:description" content="Conheça a oferta dos e-books O Código da Prosperidade e escolha o melhor caminho para a sua jornada.">
+    <meta property="og:title" content="Prospere - Oferta e Produtos">
+    <meta property="og:description" content="Conheça a oferta dos e-books do Prospere e escolha o melhor caminho para a sua jornada.">
     <meta property="og:image" content="assets/imagens/placeholder-og.jpg">
     <!-- Google Fonts: Playfair Display e Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,8 +20,9 @@
 
     <!-- Cabeçalho -->
     <header>
-        <div class="container">
-            <a href="index.html" class="logo-texto">O Código da Prosperidade</a>
+        <div class="container" style="display: flex; justify-content: space-between; align-items: center;">
+            <span class="logo-texto">Prospere</span>
+            <a href="index.html" style="color: var(--cor-dourado); text-decoration: none; font-size: 0.95rem; font-weight: 500;">← Voltar ao início</a>
         </div>
     </header>
 
@@ -46,7 +47,7 @@
         <!-- Seção de Produtos / Cards -->
         <section class="container" style="padding: 40px 0;">
             <div id="produtos-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
-                <!-- Cards injetados via oferta.js na Etapa 4 -->
+                <!-- Cards injetados via oferta.js -->
                 <div style="background-color: var(--cor-preto-card); border: 1px solid rgba(212, 175, 55, 0.2); border-radius: 8px; padding: 30px; text-align: left;">
                     <h3 style="color: var(--cor-dourado); font-size: 1.5rem; margin-bottom: 15px;">Volume 1</h3>
                     <p style="color: var(--cor-texto-muted); margin-bottom: 20px;">Carregando produto...</p>
@@ -71,7 +72,7 @@
         <div class="container">
             <p><strong>Direito de arrependimento:</strong> Garantia de 7 dias conforme o Art. 49 do Código de Defesa do Consumidor.</p>
             <p id="dados-vendedor">Vendedor: [A PREENCHER] | CNPJ: [A PREENCHER] | Contato: [A PREENCHER]</p>
-            <p style="margin-top: 20px; color: #6b7280;">&copy; O Código da Prosperidade. Todos os direitos reservados.</p>
+            <p style="margin-top: 20px; color: #6b7280;">&copy; Prospere. Todos os direitos reservados.</p>
         </div>
     </footer>
 
@@ -79,7 +80,6 @@
     <script src="config/vendedor.js"></script>
     <script src="config/produtos.js"></script>
     <script>
-        // Preenche dados do vendedor no rodapé
         document.addEventListener('DOMContentLoaded', () => {
             if (typeof vendedorConfig !== 'undefined') {
                 const dadosEl = document.getElementById('dados-vendedor');

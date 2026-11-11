@@ -3,12 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>O Código da Prosperidade - Descubra seu Perfil</title>
-    <meta name="description" content="Descubra seu Perfil de Prosperidade com nosso quiz interativo e conheça o projeto O Código da Prosperidade.">
-    <!-- Open Graph -->
-    <meta property="og:title" content="O Código da Prosperidade - Descubra seu Perfil">
-    <meta property="og:description" content="Descubra seu Perfil de Prosperidade com nosso quiz interativo e conheça o projeto O Código da Prosperidade.">
-    <meta property="og:image" content="assets/imagens/placeholder-og.jpg">
+    <title>Prospere</title>
+    <meta name="description" content="Bem-vindo ao Prospere, veja as opções de serviço que temos.">
     <!-- Google Fonts: Playfair Display e Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,52 +17,41 @@
     <!-- Cabeçalho -->
     <header>
         <div class="container">
-            <span class="logo-texto">O Código da Prosperidade</span>
+            <span class="logo-texto">Prospere</span>
         </div>
     </header>
 
     <main>
-        <!-- 1. Recepção -->
-        <section id="recepcao" class="container" style="text-align: center; padding-top: 80px; padding-bottom: 80px;">
-            <h1 style="font-size: 2.5rem; margin-bottom: 20px; line-height: 1.2;">
-                O Que Está Travando Sua Prosperidade? Faça o Quiz e Conecte-se com Seu Verdadeiro Potencial.
+        <!-- Início / Opções de serviço -->
+        <section class="container" style="text-align: center; padding-top: 60px; padding-bottom: 60px; min-height: 80vh; display: flex; flex-direction: column; justify-content: center;">
+            <h1 style="font-size: 2.5rem; margin-bottom: 20px; line-height: 1.2; color: var(--cor-dourado-claro);">
+                Prospere
             </h1>
-            <p style="font-size: 1.1rem; color: var(--cor-texto-muted); max-width: 700px; margin: 0 auto 30px auto;">
-                Responda 7 perguntas rápidas e descubra qual perfil mais combina com o seu jeito de lidar com dinheiro e oportunidades.
+            <p style="font-size: 1.15rem; color: var(--cor-texto-muted); max-width: 700px; margin: 0 auto 40px auto;">
+                Bem-vindo ao Prospere, veja as opções de serviço que temos.
             </p>
-            <a href="#quiz-secao" class="btn-principal">Descobrir meu perfil</a>
 
-            <!-- Vídeo de Recepção (Placeholder) -->
-            <div class="video-wrapper" style="max-width: 800px; margin: 40px auto 0 auto;">
-                <div class="video-placeholder">Criativo de recepção, aguardando vídeo</div>
-            </div>
-        </section>
+            <!-- Três Botões (Mobile First) -->
+            <div style="display: flex; flex-direction: column; gap: 20px; max-width: 500px; margin: 0 auto; width: 100%;">
+                
+                <!-- 1. Roleta do Prospere -->
+                <a href="prospere-roleta/index.html" style="background-color: var(--cor-preto-card); border: 1px solid var(--cor-dourado); border-radius: 12px; padding: 24px; text-decoration: none; text-align: left; transition: transform 0.2s, box-shadow 0.2s; box-shadow: 0 4px 15px rgba(212, 175, 55, 0.1);">
+                    <h3 style="color: var(--cor-dourado); font-size: 1.3rem; margin-bottom: 8px; font-family: 'Playfair Display', serif;">Roleta do Prospere</h3>
+                    <p style="color: var(--cor-texto-muted); font-size: 0.95rem; margin: 0;">Sorteie uma carta do tarô e veja sua imagem e significado.</p>
+                </a>
 
-        <!-- 2. Quiz (Estrutura base para a Etapa 3) -->
-        <section id="quiz-secao" class="container" style="background-color: var(--cor-preto-card); border-radius: 12px; padding: 40px; margin-bottom: 60px; border: 1px solid rgba(212, 175, 55, 0.2);">
-            <div style="text-align: center; margin-bottom: 30px;">
-                <h2 style="font-size: 2rem; margin-bottom: 10px;">Descubra seu Perfil de Prosperidade</h2>
-                <p id="quiz-contador" style="color: var(--cor-dourado); font-weight: 500;">Carregando quiz...</p>
-            </div>
-            
-            <div id="quiz-container">
-                <!-- Conteúdo injetado via quiz.js na próxima etapa -->
-                <p style="text-align: center; color: var(--cor-texto-muted);">O quiz interativo será ativado na próxima etapa.</p>
-            </div>
-        </section>
+                <!-- 2. Quiz -->
+                <a href="quiz.html" style="background-color: var(--cor-preto-card); border: 1px solid var(--cor-dourado); border-radius: 12px; padding: 24px; text-decoration: none; text-align: left; transition: transform 0.2s, box-shadow 0.2s; box-shadow: 0 4px 15px rgba(212, 175, 55, 0.1);">
+                    <h3 style="color: var(--cor-dourado); font-size: 1.3rem; margin-bottom: 8px; font-family: 'Playfair Display', serif;">Quiz</h3>
+                    <p style="color: var(--cor-texto-muted); font-size: 0.95rem; margin: 0;">Descubra seu Perfil de Prosperidade.</p>
+                </a>
 
-        <!-- 3. Resultado (Oculto inicialmente) -->
-        <section id="resultado-secao" class="container" style="display: none; background-color: var(--cor-preto-card); border-radius: 12px; padding: 40px; margin-bottom: 60px; border: 1px solid var(--cor-dourado);">
-            <!-- Conteúdo preenchido via quiz.js -->
-        </section>
+                <!-- 3. Promoção -->
+                <a href="oferta.html" style="background-color: var(--cor-preto-card); border: 1px solid var(--cor-dourado); border-radius: 12px; padding: 24px; text-decoration: none; text-align: left; transition: transform 0.2s, box-shadow 0.2s; box-shadow: 0 4px 15px rgba(212, 175, 55, 0.1);">
+                    <h3 style="color: var(--cor-dourado); font-size: 1.3rem; margin-bottom: 8px; font-family: 'Playfair Display', serif;">Promoção</h3>
+                    <p style="color: var(--cor-texto-muted); font-size: 0.95rem; margin: 0;">Conheça os e-books do Prospere.</p>
+                </a>
 
-        <!-- 4. Sobre quem criou -->
-        <section id="sobre-criador" class="container" style="padding: 60px 0; border-top: 1px solid rgba(212, 175, 55, 0.1);">
-            <div style="max-width: 700px; margin: 0 auto; text-align: center;">
-                <h2 style="font-size: 2rem; margin-bottom: 20px;">Sobre o Criador</h2>
-                <p id="texto-sobre" style="color: var(--cor-texto); font-size: 1rem; line-height: 1.8; margin-bottom: 30px;">
-                    <!-- Carregado via vendedor.js -->
-                </p>
             </div>
         </section>
     </main>
@@ -76,28 +61,22 @@
         <div class="container">
             <p><strong>Direito de arrependimento:</strong> Garantia de 7 dias conforme o Art. 49 do Código de Defesa do Consumidor.</p>
             <p id="dados-vendedor">Vendedor: [A PREENCHER] | CNPJ: [A PREENCHER] | Contato: [A PREENCHER]</p>
-            <p style="margin-top: 20px; color: #6b7280;">&copy; O Código da Prosperidade. Todos os direitos reservados.</p>
+            <p style="margin-top: 20px; color: #6b7280;">&copy; Prospere. Todos os direitos reservados.</p>
         </div>
     </footer>
 
-    <!-- Scripts de Configuração e Inicialização -->
+    <!-- Scripts de Configuração -->
     <script src="config/vendedor.js"></script>
     <script src="config/produtos.js"></script>
     <script>
-        // Preenche dados do vendedor no rodapé e sobre o criador
         document.addEventListener('DOMContentLoaded', () => {
             if (typeof vendedorConfig !== 'undefined') {
                 const dadosEl = document.getElementById('dados-vendedor');
                 if (dadosEl) {
                     dadosEl.innerHTML = `Vendedor: ${vendedorConfig.nome} | CNPJ: ${vendedorConfig.cnpj} | E-mail: ${vendedorConfig.email} | WhatsApp: ${vendedorConfig.whatsapp}`;
                 }
-                const sobreEl = document.getElementById('texto-sobre');
-                if (sobreEl) {
-                    sobreEl.innerText = vendedorConfig.sobreCriador;
-                }
             }
         });
     </script>
-    <script src="js/quiz.js"></script>
 </body>
 </html>
