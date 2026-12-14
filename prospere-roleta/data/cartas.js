@@ -91,3 +91,4 @@ window.BANCO_CARTAS = [
   { imagem: "assets/cartas/rainha-de-ouros.webp", id: 77, numero: "Rainha", nome: "Rainha de Ouros", grupo: "Arcanos Menores", naipe: "Ouros", elemento: "Terra", palavrasChave: ["cuidado prático", "acolhimento", "abundância"], significado: "Uma presença que nutre e organiza. A carta sugere cuidar do lar, do corpo e dos recursos com sensibilidade e pragmatismo." },
   { imagem: "assets/cartas/rei-de-ouros.webp", id: 78, numero: "Rei", nome: "Rei de Ouros", grupo: "Arcanos Menores", naipe: "Ouros", elemento: "Terra", palavrasChave: ["provisão", "experiência", "solidez"], significado: "Domínio sobre aquilo que se constrói. A carta fala de administrar com sabedoria, de ser referência de confiança e de crescer com solidez." }
 ];
+
