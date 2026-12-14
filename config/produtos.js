@@ -1,6 +1,6 @@
 /**
  * config/produtos.js
- * Arquivo único de configuração dos produtos do projeto O Código da Prosperidade.
+ * Arquivo único de configuração dos produtos do projeto Prospere.
  * Centraliza preços, descrições, status e regras de recomendação por perfil.
  */
 
@@ -16,36 +16,19 @@ const produtosConfig = {
     // Lista de produtos
     produtos: [
         {
-            id: "volume-1",
-            nome: "O Código da Prosperidade, Volume 1",
-            descricao: "Introdução aos fundamentos essenciais e à mudança de mentalidade para destravar sua relação com a abundância.",
-            conteudo: "E-book digital (Volume 1).",
-            preco: 14.90,
-            linkCheckout: "", // Vazio até definição da plataforma
-            status: "em_breve", // 'disponivel', 'em_breve', 'indisponivel'
-            recomendadoPara: ["Desbravador da Prosperidade"],
-            promocaoAte: "" // Vazio = sem prazo/escassez falsa
-        },
-        {
-            id: "volume-2",
-            nome: "O Código da Prosperidade, Volume 2",
-            descricao: "Aprofundamento avançado em estratégias práticas de crescimento e expansão financeira.",
-            conteudo: "E-book digital completo (Volume 2).",
-            preco: 19.90,
-            linkCheckout: "",
-            status: "em_breve",
-            recomendadoPara: ["Guardião do Equilíbrio"],
-            promocaoAte: ""
-        },
-        {
-            id: "pacote-completo",
-            nome: "Pacote Completo: Volume 1 + Volume 2",
-            descricao: "A experiência completa unindo os fundamentos e o aprofundamento avançado para transformar sua jornada.",
-            conteudo: "Volume 1 + Volume 2 + Bônus exclusivo.",
-            preco: 29.90,
-            linkCheckout: "",
-            status: "em_breve", // Desativado até confirmação de bônus/checkout
-            recomendadoPara: ["Arquiteto da Abundância", "Realizador"],
+            id: "guia-2027",
+            nome: "Guia 2027 — O Despertar do Sol",
+            descricao: "Guia prático de autoconhecimento e organização para 2027.",
+            conteudo: "E-book digital (PDF).",
+            preco: 28.50,
+            linkCheckout: "https://pay.cakto.com.br/7ncw9s9_1460944",
+            status: "disponivel",
+            recomendadoPara: [
+                "Desbravador da Prosperidade",
+                "Arquiteto da Abundância",
+                "Realizador",
+                "Guardião do Equilíbrio"
+            ],
             promocaoAte: ""
         }
     ],

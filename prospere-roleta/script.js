@@ -1,5 +1,5 @@
-/* Roleta Mística: lógica da aplicação (JavaScript puro, sem dependências).
-   Fluxo: login (nome) → roleta (3 giros) → conclusão → volta ao login. */
+/* Roda da Prosperidade: lógica da aplicação (JavaScript puro, sem dependências).
+   Fluxo: login (nome) → roleta (3 giros) → escolha: Quiz ou Oferta. */
 (() => {
   'use strict';
 
@@ -35,7 +35,6 @@
     descricao: document.getElementById('cf-descricao'),
     btnFinalizar: document.getElementById('btn-finalizar'),
     fim: document.getElementById('tela-fim'),
-    btnOk: document.getElementById('btn-ok'),
     estrelas: document.querySelector('.estrelas'),
     img: document.getElementById('cf-img')
   };
@@ -271,18 +270,10 @@
     mostrarTela($.login);
   });
 
-  // Concluir: reseta a consulta e mostra a tela de parabéns.
+  // Concluir: reseta a consulta e mostra a tela de próximo passo.
   $.btnFinalizar.addEventListener('click', () => {
     novaConsulta();
     mostrarTela($.fim);
-  });
-
-  // OK: volta à tela de login.
-  $.btnOk.addEventListener('click', () => {
-    estado.usuario = '';
-    $.usuario.value = '';
-    mostrarErro('');
-    mostrarTela($.login);
   });
 
   // ---------- Inicialização ----------

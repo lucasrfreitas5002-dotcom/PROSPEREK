@@ -90,22 +90,22 @@ document.addEventListener('DOMContentLoaded', () => {
         "Desbravador da Prosperidade": {
             espelho: "Você tem uma chama interna de iniciativa e criatividade. Vê possibilidades onde outros veem obstáculos e tem facilidade para começar novos caminhos.",
             pontoAtencao: "O risco de dispersão. Iniciar muitos projetos sem consolidar o anterior pode gerar desgaste e sensação de estagnação.",
-            ponte: "Quando essa energia ganha direção e método, suas ideias têm mais chances de sair do papel. É esse o caminho que O Código da Prosperidade apresenta."
+            ponte: "Quando essa energia ganha direção e método, suas ideias têm mais chances de sair do papel. É esse o caminho que o Guia 2027 apresenta."
         },
         "Arquiteto da Abundância": {
             espelho: "Você valoriza estrutura, ordem e segurança. Acredita que a prosperidade é construída com disciplina, planejamento e bases sólidas.",
             pontoAtencao: "O excesso de cautela. O medo de arriscar ou de sair da rotina pode fazer você perder oportunidades de crescimento.",
-            ponte: "Um método claro ajuda a manter a segurança e, ao mesmo tempo, abrir espaço para novas possibilidades. É esse o caminho que O Código da Prosperidade apresenta."
+            ponte: "Um método claro ajuda a manter a segurança e, ao mesmo tempo, abrir espaço para novas possibilidades. É esse o caminho que o Guia 2027 apresenta."
         },
         "Realizador": {
             espelho: "Você é movido pela ação e pela entrega. Busca resultados práticos e crescimento profissional e financeiro através do seu trabalho.",
             pontoAtencao: "A sobrecarga. Assumir todo o peso da execução pode trazer cansaço e limitar a sua capacidade de crescer.",
-            ponte: "Quando você direciona sua força para o que importa de verdade, o esforço fica mais leve e mais claro. É esse o caminho que O Código da Prosperidade apresenta."
+            ponte: "Quando você direciona sua força para o que importa de verdade, o esforço fica mais leve e mais claro. É esse o caminho que o Guia 2027 apresenta."
         },
         "Guardião do Equilíbrio": {
             espelho: "Você busca harmonia entre o material e o espiritual. Para você, o dinheiro e o sucesso fazem mais sentido quando estão alinhados ao seu propósito e aos seus valores.",
             pontoAtencao: "A resistência inconsciente. Crenças de que espiritualidade e riqueza não caminham juntas podem criar barreiras difíceis de perceber.",
-            ponte: "Unir consciência e ação prática permite buscar prosperidade com mais tranquilidade e sem culpa. É esse o caminho que O Código da Prosperidade apresenta."
+            ponte: "Unir consciência e ação prática permite buscar prosperidade com mais tranquilidade e sem culpa. É esse o caminho que o Guia 2027 apresenta."
         }
     };
 
@@ -133,21 +133,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Monta o HTML da pergunta e das alternativas
         let html = `
-            <div style="margin-bottom: 25px;">
-                <h3 style="font-size: 1.25rem; color: var(--cor-dourado-claro); margin-bottom: 20px; line-height: 1.4;">
+            <div class="quiz-pergunta">
+                <h3 class="quiz-pergunta__titulo">
                     ${pergunta.titulo}
                 </h3>
-                <div role="radiogroup" aria-label="${pergunta.titulo}" style="display: flex; flexDirection: column; gap: 12px;">
+                <div role="radiogroup" aria-label="${pergunta.titulo}" class="quiz-opcoes">
         `;
 
         pergunta.alternativas.forEach((alt, idx) => {
             const selecionada = respostaSalva === alt.perfil ? 'checked' : '';
-            const bordaSelecionada = respostaSalva === alt.perfil ? 'border-color: var(--cor-dourado); background-color: rgba(212, 175, 55, 0.1);' : 'border-color: rgba(212, 175, 55, 0.2); background-color: var(--cor-preto);';
             
             html += `
-                <label class="quiz-opcao" style="display: flex; align-items: flex-start; gap: 12px; padding: 16px; border: 1px solid; ${bordaSelecionada} border-radius: 8px; cursor: pointer; transition: var(--transition-base);">
-                    <input type="radio" name="pergunta-${pergunta.id}" value="${alt.perfil}" ${selecionada} style="margin-top: 4px; accent-color: var(--cor-dourado);" />
-                    <span style="font-size: 1rem; color: var(--cor-texto);">${alt.texto}</span>
+                <label class="quiz-opcao">
+                    <input type="radio" name="pergunta-${pergunta.id}" value="${alt.perfil}" ${selecionada} />
+                    <span class="quiz-opcao__texto">${alt.texto}</span>
                 </label>
             `;
         });
@@ -155,10 +154,10 @@ document.addEventListener('DOMContentLoaded', () => {
         html += `
                 </div>
             </div>
-            <div id="quiz-erro" style="color: #ef4444; font-size: 0.9rem; margin-bottom: 15px; display: none;">
+            <div id="quiz-erro" class="quiz-erro">
                 Por favor, selecione uma alternativa para continuar.
             </div>
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 30px;">
+            <div class="quiz-navegacao">
                 <button id="btn-voltar" class="btn-secundario" ${indiceAtual === 0 ? 'style="visibility: hidden;"' : ''}>Voltar</button>
                 <button id="btn-avancar" class="btn-principal">${indiceAtual === totalPerguntas - 1 ? 'Ver Meu Resultado' : 'Avançar'}</button>
             </div>
@@ -176,15 +175,11 @@ document.addEventListener('DOMContentLoaded', () => {
             radio.addEventListener('change', (e) => {
                 respostasUsuario[indiceAtual] = e.target.value;
                 const erroEl = document.getElementById('quiz-erro');
-                if (erroEl) erroEl.style.display = 'none';
+                if (erroEl) erroEl.classList.remove('visivel');
                 
-                // Atualiza estilos visuais das opções
-                quizContainer.querySelectorAll('.quiz-opcao').forEach(el => {
-                    el.style.borderColor = 'rgba(212, 175, 55, 0.2)';
-                    el.style.backgroundColor = 'var(--cor-preto)';
-                });
-                e.target.closest('label').style.borderColor = 'var(--cor-dourado)';
-                e.target.closest('label').style.backgroundColor = 'rgba(212, 175, 55, 0.1)';
+                // Atualiza estilos visuais das opções (CSS cuida do :has(:checked))
+                // Forçamos reflow para atualizar estilos
+                e.target.closest('label').classList.add('quiz-opcao--selecionada');
             });
         });
 
@@ -202,7 +197,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 // Validação: não avança sem resposta selecionada
                 if (!respostasUsuario[indiceAtual]) {
                     const erroEl = document.getElementById('quiz-erro');
-                    if (erroEl) erroEl.style.display = 'block';
+                    if (erroEl) erroEl.classList.add('visivel');
                     return;
                 }
 
@@ -281,31 +276,31 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Oculta a seção do quiz e exibe a seção de resultado
         quizSecao.style.display = 'none';
-        resultadoSecao.style.display = 'block';
+        resultadoSecao.classList.add('visivel');
 
         resultadoSecao.innerHTML = `
-            <div style="text-align: center; max-width: 800px; margin: 0 auto;">
-                <span style="color: var(--cor-dourado); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 2px; font-weight: 600;">Seu Perfil Predominante</span>
-                <h2 style="font-size: 2.2rem; color: var(--cor-dourado-claro); margin: 15px 0 30px 0;">${perfil}</h2>
+            <div class="resultado-conteudo">
+                <span class="resultado-conteudo__rotulo">Seu Perfil Predominante</span>
+                <h2 class="resultado-conteudo__perfil">${perfil}</h2>
                 
-                <div style="text-align: left; display: flex; flex-direction: column; gap: 20px; margin-bottom: 40px;">
-                    <div style="background-color: var(--cor-preto); padding: 20px; border-radius: 8px; border-left: 4px solid var(--cor-dourado);">
-                        <h4 style="color: var(--cor-dourado); margin-bottom: 8px; font-size: 1.1rem;">1. Espelho (Como você age)</h4>
-                        <p style="color: var(--cor-texto); line-height: 1.7;">${info.espelho}</p>
+                <div class="resultado-blocos">
+                    <div class="resultado-bloco resultado-bloco--espelho">
+                        <h4 class="resultado-bloco__titulo">1. Espelho (Como você age)</h4>
+                        <p class="resultado-bloco__texto">${info.espelho}</p>
                     </div>
 
-                    <div style="background-color: var(--cor-preto); padding: 20px; border-radius: 8px; border-left: 4px solid #ef4444;">
-                        <h4 style="color: #f87171; margin-bottom: 8px; font-size: 1.1rem;">2. Ponto de Atenção (O que costuma travar)</h4>
-                        <p style="color: var(--cor-texto); line-height: 1.7;">${info.pontoAtencao}</p>
+                    <div class="resultado-bloco resultado-bloco--atencao">
+                        <h4 class="resultado-bloco__titulo">2. Ponto de Atenção (O que costuma travar)</h4>
+                        <p class="resultado-bloco__texto">${info.pontoAtencao}</p>
                     </div>
 
-                    <div style="background-color: var(--cor-preto); padding: 20px; border-radius: 8px; border-left: 4px solid var(--cor-verde-esmeralda);">
-                        <h4 style="color: var(--cor-verde-claro); margin-bottom: 8px; font-size: 1.1rem;">3. A Ponte (O que muda com o método)</h4>
-                        <p style="color: var(--cor-texto); line-height: 1.7;">${info.ponte}</p>
+                    <div class="resultado-bloco resultado-bloco--ponte">
+                        <h4 class="resultado-bloco__titulo">3. A Ponte (O que muda com o método)</h4>
+                        <p class="resultado-bloco__texto">${info.ponte}</p>
                     </div>
                 </div>
 
-                <a href="oferta.html" class="btn-principal" style="font-size: 1.1rem; padding: 16px 36px;">Ver o caminho do meu perfil</a>
+                <a href="oferta.html" class="btn-principal resultado-cta">Ver o caminho do meu perfil</a>
             </div>
         `;
 

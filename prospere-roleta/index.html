@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Roleta do Prospere — Sorteio de Cartas</title>
+  <title>Roda da Prosperidade — Sorteio de Cartas</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -16,7 +16,7 @@
       <div style="width: 100%; display: flex; justify-content: flex-start; margin-bottom: 10px;">
         <a href="../index.html" class="link" style="font-size: 0.9rem;">← Início</a>
       </div>
-      <h1 id="titulo">ROLETA DO PROSPERE</h1>
+      <h1 id="titulo">RODA DA PROSPERIDADE</h1>
       <p class="frase">“Os arcanos revelam caminhos. A sabedoria está em compreender os sinais.”</p>
       <p class="subtitulo">Conecte-se à sua pergunta, gire a roleta e descubra o que os símbolos do Tarot têm a revelar.</p>
       <p class="explicacao">Esta experiência usa interpretações simbólicas do Tarot como ferramenta de reflexão e entretenimento. Não é uma previsão do futuro.</p>
@@ -30,7 +30,7 @@
     </section>
 
     <!-- TELA 2: ROLETA -->
-    <section id="tela-roleta" class="tela" aria-label="Roleta de cartas" hidden>
+    <section id="tela-roleta" class="tela" aria-label="Roda da Prosperidade" hidden>
       <div class="topo">
         <div>
           <button type="button" id="btn-voltar" class="link">← Voltar</button>
@@ -54,10 +54,10 @@
 
       <div class="roda-wrap">
         <div class="ponteiro" aria-hidden="true"></div>
-        <svg id="roda" class="roda" viewBox="-200 -200 400 400" role="img" aria-label="Roleta com as 78 cartas do Tarot"></svg>
+        <svg id="roda" class="roda" viewBox="-200 -200 400 400" role="img" aria-label="Roda da Prosperidade com as 78 cartas do Tarot"></svg>
       </div>
 
-      <button type="button" id="btn-girar" class="btn btn-principal">GIRAR A ROLETA</button>
+      <button type="button" id="btn-girar" class="btn btn-principal">GIRAR A RODA</button>
 
       <section id="resultado" class="resultado" aria-live="polite" hidden>
         <p id="cf-posicao" class="posicao"></p>
@@ -83,8 +83,8 @@
       </footer>
     </section>
 
-    <!-- TELA 3: PARABÉNS -->
-    <section id="tela-fim" class="tela" aria-label="Consulta concluída" hidden>
+    <!-- TELA 3: PRÓXIMO PASSO -->
+    <section id="tela-fim" class="tela" aria-label="Próximo passo" hidden>
       <div style="width: 100%; display: flex; justify-content: flex-start; margin-bottom: 10px;">
         <a href="../index.html" class="link" style="font-size: 0.9rem;">← Início</a>
       </div>
@@ -109,8 +109,11 @@
         </g>
       </svg>
       <h2>Parabéns!</h2>
-      <p class="subtitulo">Você concluiu seus 3 giros de hoje.</p>
-      <button type="button" id="btn-ok" class="btn">OK</button>
+      <p class="subtitulo">Você concluiu seus 3 giros da Roda da Prosperidade.</p>
+      <p style="color: var(--texto-suave); margin-bottom: 24px; max-width: 320px; margin-left: auto; margin-right: auto;">
+        Agora, descubra seu Perfil de Prosperidade.
+      </p>
+      <a href="../quiz.html" id="btn-fazer-quiz" class="btn btn-principal" style="max-width: 320px; margin: 0 auto;">Continuar para o Quiz</a>
     </section>
 
   </main>
